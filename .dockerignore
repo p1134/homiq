@@ -1,0 +1,10 @@
+# node_modules
+# frontend/node_modules
+# .git
+# var/*
+# !var/.gitkeep
+# .env.local
+# .env.*.local
+# config/firebase-service-account.json
+# docker-compose*.yml
+

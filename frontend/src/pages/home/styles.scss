@@ -1,0 +1,108 @@
+
+
+.home{
+    // padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    // overflow: hidden;
+}
+
+// .heading{
+//     width: 100%;
+//     height: 2rem;
+//     margin-bottom: 5em;
+//     display: flex;
+//     justify-content: start;
+//     h1{
+//         display: flex;
+//         margin: 0;
+//         font-weight: 500;
+//         gap:1rem;
+//     }
+// }
+
+.content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5em;
+
+    &__row{
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        .text{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .circle{
+            position: absolute;
+            width: 4em;
+            height: 4em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #546F92;
+            border-radius: 100%;
+            box-shadow: rgb(39, 39, 39) 2px 2px 5px 0px;
+            // gap: 2rem;
+            z-index: 1;
+
+            .img{
+                margin-top: 0.5rem;
+                &--temperature{
+                    width: 1.6em;
+                }
+                &--humidity{
+                    width: 1.7em;
+                }
+                &--pressure{
+                    margin-top: 0.7rem;
+                    width: 2.3em;
+                }
+                &--gases{
+                    width: 2em;
+                }
+                &--air{
+                    width: 2em;
+                }
+            }
+        }
+        .circle__text{
+            position: relative;
+            left: 3.7em;
+            background: #EFEFEF;
+            color: black;
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            box-shadow: rgb(39, 39, 39) 2px 2px 5px 0px;
+
+            p{
+                padding: 0.2rem 1rem;
+                margin: 0;
+                font-size: 1.2rem;
+            }
+        }
+
+        .measure__text{
+            font-size: 1.4rem;
+            font-weight: 400;
+        }
+
+        .measure{
+                width: 1.3em;
+                height: 1.3em;
+                border-radius: 100%;
+            &--bad{
+                background: rgb(163, 62, 62);
+            }
+            &--good{
+                background: rgb(62, 163, 69);
+            }
+        }
+    }
+}

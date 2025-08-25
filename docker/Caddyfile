@@ -1,0 +1,15 @@
+:80
+
+root * /app/public
+encode zstd gzip
+
+handle_path /dist/* {
+  file_server
+}
+
+php_server {
+  resolve_root_symlink
+  worker ./public/index.php
+}
+
+try_files {path} /index.php
