@@ -28,10 +28,13 @@ COPY --from=frontend /app/public/dist /app/backend/public/dist
 
 # Produkcyjne środowisko
 ENV APP_ENV=prod
+ENV PORT=10000
 
-# Firebase service account (ustawimy ścieżkę przez env i volume)
-# ENV FIREBASE_CREDENTIALS=/secrets/firebase.json
-# ENV FIREBASE_DATABASE_URL=...
+# Uprawnienia do uruchamiania frankenphp
+RUN setcap -r /usr/local/bin/frankenphp
+RUN chmod +x /usr/local/bin/frankenphp
+RUN ls -l /usr/local/bin/frankenphp
+
 
 # Cache Symfony
 RUN chmod +x bin/console \
@@ -41,4 +44,7 @@ RUN chmod +x bin/console \
 # Caddy/FrankenPHP konfiguracja
 COPY docker/Caddyfile /etc/caddy/Caddyfile
 
-EXPOSE 80
+# Upewnij się, że kontener działa jako root
+USER root
+
+EXPOSE 10000
