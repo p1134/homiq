@@ -55,10 +55,10 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
         "post-install-cmd": [
-            "@auto-scripts"
+            "@php -r \"if (getenv('APP_ENV') !== 'prod') { passthru('composer run-script auto-scripts'); }\""
         ],
         "post-update-cmd": [
-            "@auto-scripts"
+            "@php -r \"if (getenv('APP_ENV') !== 'prod') { passthru('composer run-script auto-scripts'); }\""
         ]
     },
     "conflict": {
